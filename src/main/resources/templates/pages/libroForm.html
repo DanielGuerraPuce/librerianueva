@@ -10,7 +10,9 @@
 
 <div th:replace="~{fragments/nav :: navbar}"></div>
 
-<form class="max-w-md mx-auto my-12 p-8 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700">
+<div th:if="${error}" class="max-w-md mx-auto mt-8 p-3 text-sm text-red-700 bg-red-100 rounded-lg" th:text="${error}"></div>
+
+<form th:action="@{/libros/registrarLibro}" method="post" th:object="${libro}" class="max-w-md mx-auto my-12 p-8 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700">
     <h1 class="mb-8 text-3xl font-bold text-center text-gray-800 dark:text-white">
         Registro de <span class="text-amber-600">Libros</span>
     </h1>
@@ -19,21 +21,23 @@
         Registra tus libros <span class="text-amber-600/70">favoritos</span>
     </h6>
 
+    <input type="hidden" th:field="*{id}" />
+
     <div class="relative z-0 w-full mb-6 group">
-        <input type="text" name="titulo" id="titulo" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
-        <label for="titulo" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Título</label>
+        <input type="text" th:field="*{title}" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
+        <label for="title" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Título</label>
     </div>
     <div class="relative z-0 w-full mb-6 group">
-        <input type="text" name="editorial" id="editorial" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
+        <input type="text" th:field="*{editorial}" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
         <label for="editorial" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Editorial</label>
     </div>
     <div class="relative z-0 w-full mb-6 group">
-        <input type="text" name="genero" id="genero" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
+        <input type="text" th:field="*{genero}" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
         <label for="genero" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Género</label>
     </div>
     <div class="relative z-0 w-full mb-8 group">
-        <input type="number" name="num" id="num" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
-        <label for="num" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Num. Páginas</label>
+        <input type="number" th:field="*{numero_pagina}" class="block py-2.5 px-0 w-full text-sm bg-transparent border-0 border-b-2 border-gray-300 dark:border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-amber-600 peer text-gray-800 dark:text-white" placeholder=" " required />
+        <label for="numero_pagina" class="absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-amber-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto text-gray-500 dark:text-gray-400">Num. Páginas</label>
     </div>
 
     <button type="submit" class="w-full px-5 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-300 bg-amber-600 rounded-lg shadow hover:bg-amber-500 focus:outline-none focus:ring-4 focus:ring-amber-300">Registrar libro</button>
